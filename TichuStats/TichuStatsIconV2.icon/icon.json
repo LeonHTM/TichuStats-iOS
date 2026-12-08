@@ -1,0 +1,105 @@
+{
+  "fill" : {
+    "automatic-gradient" : "display-p3:0.71373,0.63529,0.21176,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "asrrot.png",
+          "name" : "asrrot",
+          "position" : {
+            "scale" : 0.5,
+            "translation-in-points" : [
+              -446,
+              297.4426656120402
+            ]
+          }
+        },
+        {
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "scharzrot.png",
+          "name" : "scharzrot",
+          "position" : {
+            "scale" : 0.5,
+            "translation-in-points" : [
+              25.100150588035376,
+              297.4426656120402
+            ]
+          }
+        },
+        {
+          "glass" : true,
+          "image-name" : "grünrot.png",
+          "name" : "grünrot",
+          "position" : {
+            "scale" : 0.5,
+            "translation-in-points" : [
+              416.3501505880354,
+              176
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    },
+    {
+      "hidden" : false,
+      "layers" : [
+
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    },
+    {
+      "hidden" : false,
+      "layers" : [
+
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    },
+    {
+      "hidden" : false,
+      "layers" : [
+
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}
