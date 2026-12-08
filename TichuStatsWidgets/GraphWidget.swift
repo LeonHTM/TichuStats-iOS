@@ -76,16 +76,20 @@
 
                 let sorted = entries.sorted(by: { ($0.changedAt ?? .distantPast) < ($1.changedAt ?? .distantPast) })
 
+                // Still accumulate over ALL entries so the Elo value stays correct
                 for e in sorted {
                     currentElo += e.eloChange
                     if let date = e.changedAt {
                         points.append(EloPoint(date: date, elo: currentElo))
                     }
                 }
+
+                // Keep only the most recent point per day
+                points = mostRecentPerDay(points)
             }
 
             if points.isEmpty {
-                points = samplePoints()
+                points = mostRecentPerDay(samplePoints())
                 currentElo = points.last?.elo ?? baseElo
             }
 
@@ -93,6 +97,14 @@
             let displayElo = storedElo == 0 ? currentElo : storedElo
 
             return EloWidgetEntry(date: Date(), points: points, currentElo: displayElo)
+        }
+
+        /// One point per calendar day: the latest one of that day.
+        private func mostRecentPerDay(_ points: [EloPoint]) -> [EloPoint] {
+            let calendar = Calendar.current
+            return Dictionary(grouping: points) { calendar.startOfDay(for: $0.date) }
+                .compactMap { $0.value.max(by: { $0.date < $1.date }) }
+                .sorted { $0.date < $1.date }
         }
 
         private func samplePoints() -> [EloPoint] {

@@ -1,6 +1,9 @@
 {
   "fill" : {
-    "automatic-gradient" : "display-p3:0.81176,0.17255,0.14118,1.00000"
+    "linear-gradient" : [
+      "display-p3:0.86897,0.25579,0.21132,1.00000",
+      "display-p3:0.76953,0.21411,0.17383,1.00000"
+    ]
   },
   "groups" : [
     {
@@ -8,7 +11,7 @@
         {
           "blend-mode" : "normal",
           "glass" : true,
-          "hidden" : false,
+          "hidden" : true,
           "image-name" : "asrrot.png",
           "name" : "asrrot",
           "opacity" : 1,
@@ -17,6 +20,20 @@
             "translation-in-points" : [
               -556,
               845
+            ]
+          }
+        },
+        {
+          "blend-mode" : "normal",
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "cardredred.png",
+          "name" : "cardredred",
+          "position" : {
+            "scale" : 1.25,
+            "translation-in-points" : [
+              -569.6498494119646,
+              1114
             ]
           }
         },

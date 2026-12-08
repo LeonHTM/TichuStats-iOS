@@ -625,8 +625,8 @@ struct GameRow: View, Equatable {
             // Rendered lazily, only when the user actually taps Share.
             ShareLink(
                 item: shareItem,
-                message: Text(String(localized: "history.share.check")),
-                preview: SharePreview("Tichu game")
+                //message: Text(String(localized: "history.share.check")),
+                preview: SharePreview(String(localized: "gamesummary.share.preview.title"), image: shareItem)
             )
             .foregroundColor(.primary)
         } preview: {

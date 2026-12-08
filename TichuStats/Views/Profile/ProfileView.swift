@@ -173,7 +173,7 @@ struct ProfileView: View {
             } label: {
                 HStack {
                     Label(String(localized: "profile.section.account.editUsername"), systemImage: "person.fill")
-                        .labelStyle(ColorfulIconLabelStyle(color: .accent, fontSize: 17))
+                        .labelStyle(ColorfulIconLabelStyle(color: Color.accentColor2, fontSize: 17))
                     Spacer()
                 }
             }
@@ -196,7 +196,7 @@ struct ProfileView: View {
             } label: {
                 HStack {
                     Label(String(localized: "profile.section.account.manageFriends"), systemImage: "person.2.fill")
-                        .labelStyle(ColorfulIconLabelStyle(color: .accent, fontSize: 13))
+                        .labelStyle(ColorfulIconLabelStyle(color: Color.accentColor2, fontSize: 13))
                     Spacer()
                     if network.friendRequestProfiles.count > 0 {
                         Text("\(network.friendRequestProfiles.count)")
@@ -390,7 +390,7 @@ struct ProfileView: View {
             } label: {
                 HStack {
                     Label(String(localized: "profile.section.auth.logOut"), systemImage: "rectangle.portrait.and.arrow.right.fill")
-                        .labelStyle(ColorfulIconLabelStyle(color: .accentColor, fontSize: 13))
+                        .labelStyle(ColorfulIconLabelStyle(color: Color.accentColor2, fontSize: 13))
                     Spacer()
                     Image(systemName: "chevron.right")
                         .font(.system(size: 13, weight: .semibold))
@@ -420,7 +420,7 @@ struct ProfileView: View {
                 } label: {
                     HStack {
                         Label(String(localized: "profile.section.auth.logOutAll"), systemImage: "rectangle.portrait.and.arrow.right.fill")
-                            .labelStyle(ColorfulIconLabelStyle(color: .accentColor, fontSize: 13))
+                            .labelStyle(ColorfulIconLabelStyle(color: Color.accentColor2, fontSize: 13))
                         Spacer()
                         Image(systemName: "chevron.right")
                             .font(.system(size: 13, weight: .semibold))

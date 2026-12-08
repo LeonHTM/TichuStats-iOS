@@ -118,6 +118,25 @@ struct GameSummarySheetView: View {
             .padding(.top, 5)
         }
     }
+    
+    @MainActor
+    private func renderShareImage() {
+        let rounds = network.roundsByGame[currentGameId ?? 0] ?? []
+        guard !rounds.isEmpty else { return }   // don't render an image without rounds
+
+        let renderer = ImageRenderer(content: GameSummaryShareView(
+            currentGameId: currentGameId,
+            rounds: rounds,
+            profiles: profiles,
+            accentCo: .accent
+        )
+        .environment(\.colorScheme, colorScheme)
+        .background(colorScheme == .dark ? Color.black : Color.white))
+        renderer.scale = 3
+        if let image = renderer.cgImage {
+            renderedImage = Image(decorative: image, scale: 1)
+        }
+    }
 
     // MARK: - Game Content
     private var gameContent: some View {
@@ -155,20 +174,14 @@ struct GameSummarySheetView: View {
             }
         }
         //Share game Stuff
-        .onAppear {
-            let renderer = ImageRenderer(content: GameSummaryShareView(
-                currentGameId: currentGameId,
-                rounds: network.roundsByGame[currentGameId ?? 0] ?? [],
-                profiles: profiles,
-                accentCo: .accent
-            )
-            .environment(\.colorScheme, colorScheme)
-            .background(colorScheme == .dark ? Color.black : Color.white))
-            renderer.scale = 3
-            if let image = renderer.cgImage {
-                renderedImage = Image(decorative: image, scale: 1)
+        .onAppear { renderShareImage() }
+        .task {
+            if network.roundsByGame[currentGameId ?? 0] == nil {
+                await network.fetchGameRounds(gameId: currentGameId ?? 0, isLoading: $isLoading)
             }
         }
+        .onChange(of: network.roundsByGame[currentGameId ?? 0] ?? []) { renderShareImage() }
+        .onChange(of: currentGame) { renderShareImage() }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .safeAreaInset(edge: .top) { scoreHeader }
     }
@@ -227,7 +240,7 @@ struct GameSummaryBottomToolbar: ToolbarContent {
             if let renderedImage {
                 ShareLink(
                     item: renderedImage,
-                    message: Text(String(localized: "history.share.check")),
+                    //message: Text(String(localized: "history.share.check")),
                     preview: SharePreview(String(localized: "gamesummary.share.preview.title"), image: renderedImage)
                 )
                 .labelStyle(.iconOnly)
