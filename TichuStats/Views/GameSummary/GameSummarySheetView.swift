@@ -30,6 +30,7 @@ struct GameSummarySheetView: View {
     @State private var showDeleteGameAlert: Bool = false
     @State private var shareImageToPresent: UIImage?
     @State private var renderedImage: Image?
+    @State private var isSelectingRound: Bool = false
 
     // MARK: - Props
     @Environment(\.colorScheme) var colorScheme
@@ -116,6 +117,7 @@ struct GameSummarySheetView: View {
             .font(.title2)
             .padding(.horizontal, 30)
             .padding(.top, 5)
+            .opacity(isSelectingRound ? 0 : 1)
         }
     }
     
@@ -146,9 +148,9 @@ struct GameSummarySheetView: View {
                 Group{
                     VStack {
                       
-                            GameSummaryChartView(currentGameId: currentGameId)
-                                .frame(width: 350)
-                                .padding(.top, 25)
+                            GameSummaryChartView(currentGameId: currentGameId, isSelecting: $isSelectingRound)
+                                .padding(.top, 35)
+                                .padding(.horizontal,10)
                             Spacer()
                         
                     }

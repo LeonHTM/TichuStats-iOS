@@ -164,7 +164,7 @@ struct GameSummaryShareView: View {
             }.padding(.horizontal, 30)
 
             GameSummaryChartView(
-                currentGameId: currentGameId
+                currentGameId: currentGameId,isSelecting: .constant(false)
             )
             .frame(height: 250)
 

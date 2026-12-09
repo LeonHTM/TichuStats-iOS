@@ -25,7 +25,19 @@
         },
         {
           "blend-mode" : "normal",
-          "glass" : true,
+          "glass-specializations" : [
+            {
+              "value" : false
+            },
+            {
+              "appearance" : "dark",
+              "value" : true
+            },
+            {
+              "appearance" : "tinted",
+              "value" : true
+            }
+          ],
           "hidden" : false,
           "image-name" : "cardredred.png",
           "name" : "cardredred",

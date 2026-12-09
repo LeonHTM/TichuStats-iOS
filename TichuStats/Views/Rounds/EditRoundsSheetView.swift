@@ -15,6 +15,7 @@ struct EditRoundsSheetView: View {
     @ObservedObject var network: NetworkService
     @State private var target: Int = 1000
     @State private var showFinishGameAlert: Bool = false
+    @State private var isSelected: Bool = false
     var currentGameId: Int
     @Binding var tie: Bool
     
@@ -37,9 +38,8 @@ struct EditRoundsSheetView: View {
                 switch selectedTab {
                 case 0:
                     VStack {
-                        GameSummaryChartView(currentGameId: currentGameId)
-                            .frame(width: 350)
-                            .padding(.top,25)
+                        GameSummaryChartView(currentGameId: currentGameId,isSelecting: $isSelected)
+                            .padding(.top, 45)
                         Spacer()
                     }
                 case 1:
@@ -116,6 +116,7 @@ struct EditRoundsSheetView: View {
                 Spacer()
                 Text(String(format:String(localized:"general.team.result"),String(2), String(currentPointsTeam2)))
             }
+            .opacity(isSelected ? 0 : 1)
             .fontWeight(.bold)
             .font(.title2)
             .padding(.horizontal, 30)
