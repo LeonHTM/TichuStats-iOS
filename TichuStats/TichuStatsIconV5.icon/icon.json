@@ -10,21 +10,6 @@
       "layers" : [
         {
           "blend-mode" : "normal",
-          "glass" : true,
-          "hidden" : true,
-          "image-name" : "asrrot.png",
-          "name" : "asrrot",
-          "opacity" : 1,
-          "position" : {
-            "scale" : 1,
-            "translation-in-points" : [
-              -556,
-              845
-            ]
-          }
-        },
-        {
-          "blend-mode" : "normal",
           "glass-specializations" : [
             {
               "value" : false
@@ -46,32 +31,6 @@
             "translation-in-points" : [
               -569.6498494119646,
               1114
-            ]
-          }
-        },
-        {
-          "glass" : true,
-          "hidden" : true,
-          "image-name" : "scharzrot.png",
-          "name" : "scharzrot",
-          "position" : {
-            "scale" : 0.5,
-            "translation-in-points" : [
-              25.100150588035376,
-              351.9896505147839
-            ]
-          }
-        },
-        {
-          "glass" : true,
-          "hidden" : true,
-          "image-name" : "grünrot.png",
-          "name" : "grünrot",
-          "position" : {
-            "scale" : 0.5,
-            "translation-in-points" : [
-              416.3501505880354,
-              230.5469849027437
             ]
           }
         }
