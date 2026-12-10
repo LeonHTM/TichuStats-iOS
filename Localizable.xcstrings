@@ -3228,7 +3228,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spiele Tichu-Spiele mit deinen Freunden!"
+            "value" : "Spiele Tichu mit deinen Freunden!"
           }
         },
         "el" : {
@@ -3240,7 +3240,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Play tichu games with your friends!"
+            "value" : "Play tichu with your friends!"
           }
         }
       }

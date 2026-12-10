@@ -64,7 +64,7 @@ struct ComparisonList: View {
                         HStack {
                             Image(systemName: icon.name)
                                 .foregroundStyle(icon.color)
-                                .opacity(colorScheme == .dark ? 0.6 : 0.75)
+                                //.opacity(colorScheme == .dark ? 0.6 : 0.75)
                                 .font(.system(size: 14))
                                 .redactedShimmer()
                             Text(item.name ?? "")

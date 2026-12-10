@@ -341,7 +341,7 @@ struct GameSummaryListView: View {
                                             } label: {
                                                 Label(String(localized: "general.edit"), systemImage: "pencil")
                                             }
-                                            .tint(.accentColor)
+                                            .tint(.yellow)
                                         }
                                     }
                                 }
