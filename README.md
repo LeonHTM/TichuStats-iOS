@@ -8,6 +8,7 @@
 ![](https://img.shields.io/badge/Available-iOS_26+-green)
 ![](https://img.shields.io/badge/Languages-EN,_DE,_EL-blue)
 ![](https://img.shields.io/github/stars/LeonHTM/TichuStats-iOS?style=social)
+<iframe src="https://badge.uptimerobot.com/psp/2757571ec1faf3ca1b88c739b11edf59?style=logo&theme=dark" title="TichuStats" width="181" height="20" style="border:0;color-scheme:dark"></iframe>
 
 TichuStats is the ultimate companion app for the popular card game Tichu. TichuStats makes it easy to keep score of your games and analyze your performance. It is made by fans for fans.
 
