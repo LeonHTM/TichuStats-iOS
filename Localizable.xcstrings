@@ -2125,7 +2125,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ο/Η %@ κέρδισε!"
+            "value" : "Η %@ κέρδισε!"
           }
         },
         "en" : {
@@ -6500,7 +6500,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pingu τζογαδόρος"
+            "value" : " Τζογαδόρος Pingu "
           }
         },
         "en" : {

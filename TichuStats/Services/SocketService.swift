@@ -382,7 +382,7 @@ final class SocketService: ObservableObject {
         socket.on("game_finished") { data, _ in
             let gameId = (data.first as? [String: Any])?["game_id"] as? Int
             Task { @MainActor in
-                // Someone finished the game -> it is final, lock the open game-over sheet
+                // Someone finished the game -> lock open game-over sheet
                 if let gameId, gameId == NetworkService.shared.currentGameId {
                     NetworkService.shared.finishGameEditing = false
                 }
