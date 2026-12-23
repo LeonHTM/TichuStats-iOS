@@ -162,16 +162,20 @@ struct EditNameSheetView: View {
                     .padding(.top, 10)
                     .padding(.bottom, -10)
             }
-            .onChange(of: chosenName) {
-                if isLengthValid && isCharsetValid{
-                    isAvailable = false
-                    guard isLengthValid && isCharsetValid else { return }
-                    isCheckingAvailability = true
-                    Task {
-                        isAvailable = await network.checkUsername(username: chosenName)
-                        isCheckingAvailability = false
-                    }
-                }
+            // Cancels the previous check whenever the name changes
+            .task(id: chosenName) {
+                isAvailable = false
+                isCheckingAvailability = false
+                guard isLengthValid && isCharsetValid else { return }
+
+                isCheckingAvailability = true
+                try? await Task.sleep(for: .milliseconds(300)) // debounce
+                guard !Task.isCancelled else { return }
+
+                let result = await network.checkUsername(username: chosenName)
+                guard !Task.isCancelled else { return }
+                isAvailable = result
+                isCheckingAvailability = false
             }
             
         }

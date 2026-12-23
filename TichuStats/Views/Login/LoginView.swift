@@ -186,6 +186,17 @@ struct WelcomeView: View {
 }
 
 
+struct AuthTitle: ViewModifier {
+    @Binding var signIn: Bool
+
+    func body(content: Content) -> some View {
+        content.navigationTitle(signIn
+            ? String(localized: "login.signIn")
+            : String(localized: "login.signUp"))
+    }
+}
+
+
 //MARK: - LoginView Manages all the differnt Views for the Login
 struct LoginView: View {
     //MARK: Variables
@@ -216,48 +227,46 @@ struct LoginView: View {
                 isPresented: $showLoginSheet,
                 onDismiss: {
                     firstAppear = true
-                    
+                    showCodeView = false
                 }
             ) {
-                NavigationStack{ 
-                ZStack {
-                    if showCodeView {
-                        CodeView(
-                            userEmail: $userEmail,
-                            showCodeView: $showCodeView,
-                            showLoginSheet: $showLoginSheet,
-                            firstAppear: $firstAppear,
-                            userName: $chosenName
-                        )
-                        
-                        .transition( showCodeView == true ?
-                            .asymmetric(
-                                insertion: .move(edge: .trailing),
-                                removal: .move(edge: .leading)
-                            ): .identity
-                        )
-                    } else {
-                        LoginSheetView(
-                            showLoginSheet: $showLoginSheet,
-                            showCodeView: $showCodeView,
-                            signIn: $signIn,
-                            firstAppear: $firstAppear,
-                            userEmail: $userEmail,
-                            chosenName: chosenName
-                        )
-                        
+                NavigationStack{
+                    ZStack {
+                        if showCodeView {
+                            CodeView(
+                                userEmail: $userEmail,
+                                showCodeView: $showCodeView,
+                                showLoginSheet: $showLoginSheet,
+                                firstAppear: $firstAppear,
+                                userName: $chosenName
+                            )
+                            .transition( showCodeView == true ?
+                                .asymmetric(
+                                    insertion: .move(edge: .trailing),
+                                    removal: .move(edge: .leading)
+                                ): .identity
+                            )
+                        } else {
+                            LoginSheetView(
+                                showLoginSheet: $showLoginSheet,
+                                showCodeView: $showCodeView,
+                                signIn: $signIn,
+                                firstAppear: $firstAppear,
+                                userEmail: $userEmail,
+                                chosenName: chosenName
+                            )
+                        }
                     }
-                }.navigationTitle(signIn ? String(localized:"login.signIn") : String(localized:"login.signUp"))
-                        .navigationBarTitleDisplayMode(.inline)
-                        .toolbar {
-                            ToolbarItem(placement: .cancellationAction) {
-                                Button("Cancel", systemImage: "xmark") {
-                                    showLoginSheet = false
-                                }
+                    .modifier(AuthTitle(signIn: $signIn))
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Cancel", systemImage: "xmark") {
+                                showLoginSheet = false
                             }
                         }
-            }
-                
+                    }
+                }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 //breaks the focus stats Autofill will break
                 /*.animation(
@@ -272,7 +281,3 @@ struct LoginView: View {
         }
     }
 }
-
-
-
-

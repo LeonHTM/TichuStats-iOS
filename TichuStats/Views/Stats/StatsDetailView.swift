@@ -24,6 +24,7 @@ struct StatsDetailView: View {
     var inTop: Double
     var stat: Profile.playerStat
     @Binding var timeframe: Timeframe
+    @State private var timeframePlace: Timeframe = .allTime
     //MARK: Computed Vars
     var items: [Profile]
     var digits: Int = 0
@@ -112,18 +113,29 @@ struct StatsDetailView: View {
         NavigationStack {
             ScrollView{
             VStack(alignment: .leading, spacing: 12) {
-                Picker(
-                    String(localized: "gamesummary.picker.view"),
-                    selection: $timeframe
-                ) {
-                    
-                    Text(String(localized: "statistics.timeframes.alltime")).tag(Timeframe.allTime)
-                    Text(String(localized: "statistics.timeframes.year")).tag(Timeframe.year)
-                    Text(String(localized: "statistics.timeframe.month")).tag(Timeframe.month)
-                    Text(String(localized: "statistics.timeframe.week")).tag(Timeframe.week)
-                    Text(String(localized: "statistics.timeframe.day")).tag(Timeframe.day)
+                if stat == .elo{
+                    Picker(
+                        String(localized: "gamesummary.picker.view"),
+                        selection: $timeframePlace
+                    ) {
+                        
+                        Text(String(localized: "statistics.timeframes.alltime")).tag(Timeframe.allTime)
+                    }
+                    .pickerStyle(.segmented)
+                }else{
+                    Picker(
+                        String(localized: "gamesummary.picker.view"),
+                        selection: $timeframe
+                    ) {
+                        
+                        Text(String(localized: "statistics.timeframes.alltime")).tag(Timeframe.allTime)
+                        Text(String(localized: "statistics.timeframes.year")).tag(Timeframe.year)
+                        Text(String(localized: "statistics.timeframe.month")).tag(Timeframe.month)
+                        Text(String(localized: "statistics.timeframe.week")).tag(Timeframe.week)
+                        Text(String(localized: "statistics.timeframe.day")).tag(Timeframe.day)
+                    }
+                    .pickerStyle(.segmented)
                 }
-                .pickerStyle(.segmented)
                 
                 VStack(alignment: .leading, spacing: 12) {
                     Text(timeFrametoString(timeframe: timeframe,elo: stat == .elo))
@@ -319,9 +331,14 @@ struct StatsHistoryGraph: View {
     //The elo graph should not start at zero rather at the min Value all other grpahs start at zero
     private var yBaseline: Double { stat == .elo ? yDomain.lowerBound : 0 }
     
-    private var minBarHeight: Double {
+    private var chartDomain: ClosedRange<Double> {
+        if stat == .elo { return yDomain }
         let maxValue = points.map(\.value).max() ?? 0
-        return maxValue / 100
+        return 0...(maxValue > 0 ? maxValue * 1.15 : 1)
+    }
+
+    private var minBarHeight: Double {
+        (chartDomain.upperBound - chartDomain.lowerBound) / 100
     }
 
     private func plottedValue(_ value: Double) -> Double {
