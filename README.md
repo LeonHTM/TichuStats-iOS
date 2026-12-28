@@ -45,6 +45,7 @@ TichuStats requires iOS 26 or later and relies on an internet connection. We rec
 TichuStats is open source:
 
 - [iOS Client](https://github.com/LeonHTM/TichuStats-iOS)
+- [Android Client](https://github.com/LeonHTM/TichuStats-Android)
 - [Server](https://github.com/LeonHTM/TichuStats-Server)
 - [Marketing Site](https://github.com/LeonHTM/tichustats.app)
 
