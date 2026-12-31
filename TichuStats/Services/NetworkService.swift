@@ -151,7 +151,6 @@ class NetworkService: ObservableObject {
             self.isLoading = true
             SocketService.shared.refreshAuth()
         }
-
         await registerDevice(profileId: userId, deviceToken: pendingDeviceToken)
         await NetworkService.shared.fetch()
 
@@ -169,7 +168,6 @@ class NetworkService: ObservableObject {
         self.sentRequests = []
         self.friendRequestImages = [:]
         self.friendRequests = []
-        self.sentRequests = []
         self.authToken = ""
         self.userId = -69420
     }
@@ -1097,7 +1095,7 @@ class NetworkService: ObservableObject {
     }
     
     
-    //MARK: - Profile Fetch Funciton used in ProfileView as refrehs
+    //MARK: - Profile Fetch Funciton used in ProfileView as refresh
     func fetchProfileStuff() async {
         let currentUserId = self.userId
             await withTaskGroup(of: Void.self) { group in
@@ -1167,6 +1165,7 @@ class NetworkService: ObservableObject {
             print("addGame error: \(error)")
             return nil
         }
+     
     }
     
     //MARK: isInOpenGame used in AddPlayersSheetView

@@ -27,7 +27,6 @@ let placeholderProfile = Profile(
 nonisolated struct ProfileStats: Codable,Equatable {
     // MARK: Vars
 
-
     var calculatedAt: Date
     var winnerPercentage: Double
     var averagePlacement: Double
@@ -359,7 +358,7 @@ nonisolated struct Friend: Identifiable, Equatable {
 }
 
 
-//MARK: Used to translate Int to enum in NetWorkServcice fetchProfileSettings
+//MARK: Used to translate Int to enum in NetworkServcice fetchProfileSettings
 func PickerSettingsEncoder(x:Int) -> sortBy{
     if x == 0{
         return sortBy.nameDown

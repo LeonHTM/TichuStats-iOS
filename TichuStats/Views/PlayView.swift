@@ -37,6 +37,7 @@ struct PlayView: View {
     @State private var showPlayers: Bool = true
     @State private var showFriends: Bool = true
     @State private var revanche: Bool = false
+    @State private var isCreatingGame = false
     
     @State private var player1Id: Int?
     @State private var player2Id: Int?
@@ -57,7 +58,9 @@ struct PlayView: View {
     @State private var guestImages = ["dog", "phoenix", "dragon", "mahjong"].shuffled()
     
     private var currentGame: Game? {
-        guard let id = network.currentGameId else { return nil }
+        guard let id = network.currentGameId else {
+            print("COULD NOT FIND CURRENT GAME ID ")
+            return nil }
         return network.games.first { $0.id == id }
     }
     
@@ -92,28 +95,30 @@ struct PlayView: View {
         }
     }
     
-    private var currentPointsTeam1: Int { currentGame?.currentPointsTeam1 ?? -69420 }
-    private var currentPointsTeam2: Int { currentGame?.currentPointsTeam2 ?? -69420 }
+    private var currentPointsTeam1: Int { currentGame?.currentPointsTeam1 ?? 0 }
+    private var currentPointsTeam2: Int { currentGame?.currentPointsTeam2 ?? 0 }
 
     // MARK: - Methods
 
     private func startGame() {
-        if network.currentGameId == nil {
-            Task {
-                let game = await network.addGame(
-                    target: target,
-                    allowPingus: allowPingusState,
-                    team1Player1Id: userId,
-                    team1Player2Id: player2Id,
-                    team2Player1Id: player3Id,
-                    team2Player2Id: player4Id,
-                    guest2Name: guest2Name,
-                    guest3Name: guest3Name,
-                    guest4Name: guest4Name
-                )
-                print("Curent Game setting ID: \(game?.id ?? -1)")
-                network.currentGameId = game?.id
-            }
+        guard !isCreatingGame, currentGame == nil else { return }
+        isCreatingGame = true
+        network.currentGameId = nil   // drop a stale ID
+
+        Task {
+            defer { isCreatingGame = false }
+            let game = await network.addGame(
+                target: target,
+                allowPingus: allowPingusState,
+                team1Player1Id: userId,
+                team1Player2Id: player2Id,
+                team2Player1Id: player3Id,
+                team2Player2Id: player4Id,
+                guest2Name: guest2Name,
+                guest3Name: guest3Name,
+                guest4Name: guest4Name
+            )
+            network.currentGameId = game?.id
         }
     }
 
@@ -359,17 +364,36 @@ struct PlayView: View {
                 showDebugSheetView: $showDebugSheetView
             )
         }
-        .safeAreaInset(edge: .bottom) {
-            if !isLoading{
-                if isGameReady {
+        .safeAreaInset(edge:.bottom){
+            if isGameReady {
+                if currentGame != nil {
                     gameReadyBottomBar
+                } else if isCreatingGame {
+                    
                 } else {
-                    if network.isOnline{
-                        gameSettingsBottomBar
+                    Button {
+                        Task {
+                            await network.fetchProfileGames(profileId: userId)
+                            if !network.games.contains(where: { $0.winner == nil }) {
+                                startGame()
+                            }
+                        }
+                    } label: {
+                        Image(systemName: "arrow.clockwise")
+                        Text(String(localized:"play.game.failed"))
+                        
                     }
+                    .foregroundStyle(Color.primary)
+                    .padding(13)
+                    .glassEffect(.regular.interactive())
+                    .padding(.bottom, 10)
                 }
+            } else if network.isOnline {
+                gameSettingsBottomBar
             }
         }
+       
+          
     }
 
     // MARK: - Team 1 Header
@@ -1057,11 +1081,8 @@ struct PlayView: View {
                     Text(String(localized: "play.versus"))
                         .font(.system(size: 120, weight: .bold))
                     HStack {
-                        if isGameReady {
-                            /*Text(isRated ? "Rated" : "Unrated")
-                                .fontWeight(.bold)
-                                .font(.title3)
-                                .offset(y: -15)*/
+                        if isCreatingGame{
+                            ProgressView()
                         }
                         Text(isGameReady ? " \(String(localized: "play.target")): \(currentGame?.target ?? target)" : " \(String(localized: "play.target")): \(target)")
                             .fontWeight(.bold)
@@ -1111,7 +1132,7 @@ struct PlayView: View {
                     .padding(10)
                 //.buttonStyle(.glass)
                     .buttonStyle(.plain)
-                    .glassEffect(.regular, in: Circle())
+                    .glassEffect(.regular.interactive(), in: Circle())
                     .padding(.leading, 20)
                     .padding(.bottom, 10)
                     .sheet(isPresented: $showEditRoundsSheet) {

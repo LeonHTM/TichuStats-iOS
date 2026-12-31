@@ -4378,6 +4378,29 @@
         }
       }
     },
+    "play.game.failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehler. Noch einmal versuchen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Greek\nΑποτυχία. Δοκιμάστε ξανά."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game failed. Try again."
+          }
+        }
+      }
+    },
     "play.guest" : {
       "extractionState" : "manual",
       "localizations" : {

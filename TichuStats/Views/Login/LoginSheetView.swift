@@ -38,6 +38,28 @@ struct LoginSheetView: View{
             return email.range(of: pattern, options: .regularExpression) != nil
         }
     
+    private func submitEmail() async {
+        withAnimation(.easeInOut) {
+            mailNotExists = false
+            mailLegit = isValidEmail(userEmail)
+        }
+        guard mailLegit else { return }
+
+        if signIn {
+            isChecking = true
+            let exists = await network.checkEmail(email: userEmail)
+            isChecking = false
+
+            guard exists else {
+                withAnimation(.easeInOut) { mailNotExists = true }
+                return
+            }
+        }
+
+        showCodeView = true
+        _ = await network.sendMail(mail: userEmail)
+    }
+    
 
     // MARK: - Email Field
     private var emailField: some View {
@@ -70,15 +92,11 @@ struct LoginSheetView: View{
                     }
                 }
                 .onChange(of: userEmail) {
-
-                    if network.isOnline{
-                        isChecking = true
-                        Task {
-                            emailExists = await network.checkEmail(email: userEmail)
-                            isChecking = false
-                        }
+                    withAnimation(.easeInOut){
+                        mailNotExists = false
+                        mailLegit = true
                     }
-                    }
+                }
                 
 
             Spacer()
@@ -93,34 +111,9 @@ struct LoginSheetView: View{
                 } else {
                     if network.isOnline && socket.connected {
                         
-                        Button{
-                            withAnimation(.easeInOut){
-                                mailLegit = isValidEmail(userEmail)
-                            }
-                            if mailLegit{
-                                //If users does not sign up meaning he signs in
-                                if signIn{
-                                    //then the mail has to exist
-                                    if !emailExists {
-                                        withAnimation(.easeInOut){
-                                            mailNotExists = true
-                                        }
-                                    }else{
-                                        Task{
-                                            showCodeView = true
-                                            _ = await network.sendMail(mail: userEmail)
-                                        }
-                                    }
-                                }else{
-                                    Task{
-                                        showCodeView = true
-                                        _ = await network.sendMail(mail: userEmail)
-                                    }
-                                }
-                            }
-                            
-
-                        }label:{
+                        Button {
+                            Task { await submitEmail() }
+                        } label: {
                             Image(systemName: "arrow.right.circle.fill")
                                 .font(.system(size: 24))
                                 .foregroundStyle(Color.accentColor)

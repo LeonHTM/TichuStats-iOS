@@ -10,6 +10,7 @@
       "layers" : [
         {
           "blend-mode" : "normal",
+          "fill" : "none",
           "glass-specializations" : [
             {
               "value" : false

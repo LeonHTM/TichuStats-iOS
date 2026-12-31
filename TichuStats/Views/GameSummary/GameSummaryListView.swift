@@ -108,13 +108,15 @@ struct GameSummaryListView: View {
     private func sortedTeamProfiles(_ teamProfiles: [Profile], in round: Round) -> [Profile] {
         teamProfiles.sorted { place(of: $0, in: round) < place(of: $1, in: round) }
     }
-
+    
+    //ATTENTION: bombs are called first,second,third,fourth but actually mean player1 player2 player3 player4 not placement
     private func bombCounter(profile: Profile, round: Round) -> Int {
-        if round.firstProfileId  == profile.id { return round.firstBombs }
-        if round.secondProfileId == profile.id { return round.secondBombs }
-        if round.thirdProfileId  == profile.id { return round.thirdBombs }
-        if round.fourthProfileId == profile.id { return round.fourthBombs }
+        if currentGame?.team1Player1Id  == profile.id { return round.firstBombs }
+        if currentGame?.team1Player2Id == profile.id { return round.secondBombs }
+        if currentGame?.team2Player1Id  == profile.id { return round.thirdBombs }
+        if currentGame?.team2Player2Id == profile.id { return round.fourthBombs }
         return 0
+        
     }
 
     private func bindingForExpanded(row index: Int, disabled: Bool = false) -> Binding<Bool> {
