@@ -11,6 +11,8 @@
 
 TichuStats is the ultimate companion app for the popular card game Tichu. Keep score of your games and discover detailed stats about your performance, with the best Tichu scoring experience on iPhone, iPad and Apple Vision Pro. It is made by fans for fans.
 
+Download it in the [App Store](https://apps.apple.com/ch/app/tichustats/id6805591811).
+
 ## Features
 
 ### Score Tracker
