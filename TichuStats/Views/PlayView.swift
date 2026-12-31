@@ -371,22 +371,7 @@ struct PlayView: View {
                 } else if isCreatingGame {
                     
                 } else {
-                    Button {
-                        Task {
-                            await network.fetchProfileGames(profileId: userId)
-                            if !network.games.contains(where: { $0.winner == nil }) {
-                                startGame()
-                            }
-                        }
-                    } label: {
-                        Image(systemName: "arrow.clockwise")
-                        Text(String(localized:"play.game.failed"))
-                        
-                    }
-                    .foregroundStyle(Color.primary)
-                    .padding(13)
-                    .glassEffect(.regular.interactive())
-                    .padding(.bottom, 10)
+                    gameFailedBottomBar
                 }
             } else if network.isOnline {
                 gameSettingsBottomBar
@@ -1077,21 +1062,30 @@ struct PlayView: View {
                     }
                 }
             }else if isLoading == false && network.isOnline {
-                VStack {
-                    Text(String(localized: "play.versus"))
-                        .font(.system(size: 120, weight: .bold))
-                    HStack {
-                        if isCreatingGame{
-                            ProgressView()
+                    
+                    VStack {
+                        Text(String(localized: "play.versus"))
+                            .font(.system(size: 120, weight: .bold))
+                        HStack {
+                            //if isCreatingGame{
+                                
+                                /*ProgressView()
+                                    .transition(.opacity)
+                                    .controlSize(.regular)
+                                    .transition(.opacity)*/
+                                
+                            //}else{
+                                Text(isGameReady ? " \(String(localized: "play.target")): \(currentGame?.target ?? target)" : " \(String(localized: "play.target")): \(target)")
+                                    .fontWeight(.bold)
+                                    .font(.title3)
+                                    .offset(y: -15)
+                            //}
+                            
                         }
-                        Text(isGameReady ? " \(String(localized: "play.target")): \(currentGame?.target ?? target)" : " \(String(localized: "play.target")): \(target)")
-                            .fontWeight(.bold)
-                            .font(.title3)
-                            .offset(y: -15)
-
                     }
-                }
-                .transition(.opacity)
+                    
+                    .transition(.opacity)
+                
             } else if !network.isOnline {
                 VStack(alignment: .center, spacing: 10) {
                     Text(String(localized:"offline.title"))
@@ -1218,7 +1212,6 @@ struct PlayView: View {
     // MARK: - Game Settings Bottom Bar
     private var gameSettingsBottomBar: some View {
         HStack {
-            Spacer()
             Menu {
                     Picker(String(localized: "play.target"), selection: $target) {
                         Text("250").tag(250)
@@ -1239,8 +1232,55 @@ struct PlayView: View {
             .foregroundStyle(.primary)
             .padding(10)
             .glassEffect(.regular.interactive(), in: Circle())
-            .padding(.trailing, 20)
+            .padding(.leading, 20)
             .padding(.bottom, 10)
+            Spacer()
+        }
+    }
+    
+    
+    private var gameFailedBottomBar: some View {
+        HStack {
+            Menu {
+                    Picker(String(localized: "play.target"), selection: $target) {
+                        Text("250").tag(250)
+                        Text("500").tag(500)
+                        Text("1000").tag(1000)
+                        Text("2000").tag(2000)
+                        Text("10000").tag(10000)
+                    }
+                
+                if defaultAllowPingus == true{
+                    Toggle(isOn: $allowPingusState) {
+                        Text(String(localized:"play.allowPingus"))
+                    }
+                }
+            } label: {
+                Image(systemName: "gear").font(.system(size: 24))
+            }
+            .foregroundStyle(.primary)
+            .padding(10)
+            .glassEffect(.regular.interactive(), in: Circle())
+            .padding(.leading, 20)
+            .padding(.bottom, 10)
+            Spacer()
+            Button {
+                                    Task {
+                                        await network.fetchProfileGames(profileId: userId)
+                                        if !network.games.contains(where: { $0.winner == nil }) {
+                                            startGame()
+                                        }
+                                    }
+                                } label: {
+                                    Image(systemName: "arrow.clockwise")
+                                    Text(String(localized:"play.game.failed"))
+                                    
+                                }
+                                .foregroundStyle(Color.primary)
+                                .padding(13)
+                                .glassEffect(.regular.interactive())
+                                .padding(.bottom, 10)
+                                .padding(.trailing, 20)
         }
     }
 }
