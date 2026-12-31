@@ -52,7 +52,7 @@ TichuStats is open source:
 - [Marketing Site](https://github.com/LeonHTM/tichustats.app)
 
 ### Support
-If you are having problems or want to give feedback, contact us at [leon@tichu.dev](mailto:leon@tichu.dev).
+If you are having problems or want to give feedback, contact me at [leon@tichu.dev](mailto:leon@tichu.dev).
 
 ### Rights
 Tichu is a card game published by the Swiss publisher [Fata Morgana](https://fatamorgana.ch), which owns the rights to the name “Tichu” and everything around the brand. You can [buy a physical card set](https://fatamorgana.ch/fatamorgana/tichu) on their site.
